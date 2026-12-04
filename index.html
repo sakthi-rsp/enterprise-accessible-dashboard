@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Enterprise Dashboard</h1>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#reports">Reports</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </header>
+
+  <aside>
+    <h2>Sidebar</h2>
+    <nav aria-label="Sidebar navigation">
+      <a href="#dashboard">Overview</a>
+      <a href="#users">Users</a>
+    </nav>
+  </aside>
+
+  <main id="dashboard">
+    <section>
+      <h2>Dashboard Overview</h2>
+      <article>
+        <h3>Welcome</h3>
+        <p>Welcome to the enterprise dashboard.</p>
+      </article>
+    </section>
+
+    <section id="users">
+      <h2>User Data</h2>
+
+  <table>
+    <caption>Employee Information</caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Role</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Rahul</td>
+        <td>Developer</td>
+        <td>Active</td>
+      </tr>
+
+      <tr>
+        <td>Priya</td>
+        <td>Designer</td>
+        <td>Active</td>
+      </tr>
+    </tbody>
+  </table>
+</section>!-- Add your accessible data table here -->
+
+    <section id="settings">
+      <h2>Settings</h2>
+
+  <form id="employeeForm">
+    <fieldset>
+      <legend>Employee Details</legend>
+
+      <label for="name">Full Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        aria-describedby="name-help"
+      >
+
+      <p id="name-help">Enter your full name.</p>
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+      >
+
+      <button type="submit">Save Details</button>
+
+    </fieldset>
+  </form>
+</section>!-- Add your accessible form here -->
+   <!-- Modal Dialog Section -->
+<section aria-labelledby="modal-heading">
+  <h2 id="modal-heading">Employee Information</h2>
+
+  <button type="button" id="openDialog">
+  Open Details
+</button>
+
+<dialog id="detailsDialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle">Employee Details</h2>
+  <p id="employeeDetailsContent"></p>
+  <button type="button" id="closeDialog">Close</button>
+</dialog>
+
+  <button type="button" id="closeDialog">
+    Close
+  </button>
+</dialog>
+</section> 
+<section id="reports">
+    <h2>Reports</h2>
+    <h3>Employee Reports</h3>
+    <p>View employee information and reports here.</p>
+
+    <button type="button" id="viewReports">
+        View Employee Reports
+    </button>
+
+    <div id="reportTable" hidden>
+        <table>
+            <caption>Employee Information Report</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Rahul</td>
+                    <td>Developer</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>Priya</td>
+                    <td>Designer</td>
+                    <td>Active</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="settings">
+    <h2>Settings</h2>
+    <h3>Dashboard Settings</h3>
+
+    <fieldset>
+        <legend>Display Preferences</legend>
+
+        <label for="theme">Choose Theme:</label>
+        <select id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+
+        <br><br>
+
+        <label for="fontSize">Font Size:</label>
+        <select id="fontSize">
+            <option value="16px">Normal</option>
+            <option value="18px">Large</option>
+            <option value="20px">Extra Large</option>
+        </select>
+
+        <br><br>
+
+        <button type="button" id="saveSettings">
+            Save Settings
+        </button>
+
+        <p id="settingsMessage" role="status" aria-live="polite"></p>
+    </fieldset>
+</section>
+  </main>
+
+  <footer>
+  <p>Enterprise Dashboard</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
