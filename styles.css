@@ -1,0 +1,267 @@
+* RESPONSIVE DESIGN TOKENS */
+:root {
+    --primary-color: #1e293b;
+    --secondary-color: #e2e8f0;
+    --accent-color: #3b82f6;
+    --background-color: #f4f4f4;
+    --text-color: #1f2937;
+
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+
+header {
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+}
+
+header nav a {
+  color: white;
+  margin-right: 20px;
+}
+
+aside {
+  background: #e2e8f0;
+  padding: 20px;
+  width: 200px;
+  float: left;
+}
+
+aside nav a {
+  display: block;
+  margin: 15px 0;
+}
+
+main {
+  margin-left: 220px;
+  padding: 20px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+}
+
+input {
+  padding: 10px;
+  width: 100%;
+  max-width: 400px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+footer {
+  clear: both;
+  background: #1e293b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+
+
+
+* RESPONSIVE FOUNDATION */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* MOBILE SCREEN */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+}
+
+/* SMALL MOBILE SCREEN */
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+}
+
+
+/* MOBILE SIDEBAR RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    aside {
+        float: none;
+        width: 100%;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    header nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+}
+
+
+* CSS GRID LAYOUT */
+
+body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+        "header header"
+        "sidebar content";
+}
+
+header {
+    grid-area: header;
+}
+
+aside {
+    grid-area: sidebar;
+    float: none;
+    width: auto;
+}
+
+main {
+    grid-area: content;
+    margin-left: 0;
+    min-width: 0;
+}
+
+/* FLEXBOX NAVIGATION */
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+/* MOBILE GRID LAYOUT */
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "content";
+    }
+}
+
+
+/* DASHBOARD SETTINGS */
+
+body.dark-theme {
+    background-color: #222;
+    color: white;
+}
+
+body.dark-theme section {
+    background-color: #333;
+    color: white;
+}
+
+#settings fieldset {
+    padding: 15px;
+    margin-top: 15px;
+}
+
+#settings button:focus,
+#settings select:focus {
+    outline: 3px solid blue;
+    outline-offset: 3px;
+}
+
+
+/* ACCESSIBILITY IMPROVEMENTS */
+
+/* Visible keyboard focus */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #005fcc;
+    outline-offset: 3px;
+}
+
+/* Better text readability */
+body {
+    line-height: 1.6;
+}
+
+/* Accessible table */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #777;
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 480px) {
+    main {
+        padding: 12px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
